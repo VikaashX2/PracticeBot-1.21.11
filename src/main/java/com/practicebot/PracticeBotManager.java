@@ -140,7 +140,8 @@ public class PracticeBotManager {
 
         float damage = 8.0F;
         if (isMaceSmash) {
-            float fall = client.player.fallDistance;
+            float fall = (float) client.player.fallDistance;
+
             damage = 6.0F + Math.min(fall, 8.0F) * 4.0F;
             client.player.fallDistance = 0.0F;
             client.player.setVelocity(client.player.getVelocity().x, 0.65, client.player.getVelocity().z);
