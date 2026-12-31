@@ -47,7 +47,8 @@ public class PracticeBotScreen extends Screen {
 
         this.addDrawableChild(ButtonWidget.builder(Text.literal("Go to World"), button -> {
             if (this.client != null) {
-                CreateWorldScreen.show(this.client, this);
+                CreateWorldScreen.show(this.client, () -> this.client.setScreen(this));
+                
             }
         }).dimensions(centerX, startY + 104, 200, 20).build());
 
